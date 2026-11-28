@@ -22,4 +22,6 @@ jobs:
       - name: Compile check
         run: python -m py_compile app.py utils/gemini_analyzer.py utils/pdf_reader.py
       - name: Run unit tests
-        run: pytest tests -q
+        env:
+          PYTHONPATH: .
+        run: python -m pytest tests -q
