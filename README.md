@@ -1,109 +1,43 @@
-# 📄 AI Resume Analyzer
+# AI Resume Analyzer
 
-An interactive, premium, AI-powered application designed to audit resumes, analyze keyword alignment with job descriptions, optimize experience statements using the STAR method, and practice custom mock interview questions. Powered by **Google's Gemini 2.5 Flash** and built with **Streamlit**.
+Structured ATS resume auditing, job-description keyword matching, STAR bullet rewriting, and tailored mock-interview prep built with **Streamlit**, **Google Gemini 2.5 Flash**, and **pdfplumber / PyMuPDF**.
 
----
+## Features
 
-## ✨ Key Features
+- **ATS Resume Audit:** Scores completeness, keyword alignment, formatting quality, and impact phrasing with visual gauges and structured action items.
+- **Job Description Matcher:** Compares uploaded resumes against any target JD to highlight matched vs. missing keywords and tailoring steps.
+- **STAR Bullet Optimizer:** Rewrites weak experience bullets into three focused STAR variations (technical depth, quantified outcomes, ownership).
+- **Interview Prep Assistant:** Generates personalized technical and behavioral questions directly from resume content.
 
-1. **📊 ATS Resume Audit**
-   - Drag-and-drop PDF resume uploading.
-   - Live raw text extraction and validation.
-   - Comprehensive ATS Scoring (color-coded based on alignment).
-   - Card views identifying **Strengths**, **Weaknesses**, **Formatting Guidelines**, and cataloging **detected skills** alongside **missing industry skills**.
-   - Downloadable Markdown audit reports.
+## Deploy to Streamlit Community Cloud
 
-2. **🎯 Job Description Matcher**
-   - Side-by-side comparison of candidate resume contents against role requirements.
-   - Alignment progress bar with matching scores.
-   - Side-by-side tagging for **Matched Keywords** vs. **Missing Keywords**.
-   - Actionable tailoring recommendations to narrow qualification gaps.
+This repository ships ready for one-click deployment on [Streamlit Community Cloud](https://share.streamlit.io/):
 
-3. **✍️ STAR Bullet Optimizer**
-   - Active sandbox for optimizing weak experience statements.
-   - Generates three STAR-focused variations (Situation, Task, Action, Result) targeting:
-     - *Technical Depth & Action*
-     - *Business Impact & Metrics*
-     - *Leadership & Scale*
+1. Connect `Sohham01/AI_Resume_Analyzer` with main file path `app.py` and branch `main`.
+2. Open **App Settings → Secrets** and add (see [`.streamlit/secrets.toml.example`](.streamlit/secrets.toml.example)):
+   ```toml
+   GEMINI_API_KEY = "your-gemini-api-key"
+   ```
+3. Visitors can also enter their own Gemini API key in the sidebar if no global secret is configured.
 
-4. **🎙️ Interview Prep Assistant**
-   - Analyzes resume sections to generate 5 highly custom, challenging interview questions.
-   - Collapsible response blue-prints mapping out ideal answers with the STAR breakdown.
+## Local Quickstart
 
----
-
-## 🎨 Design System & Aesthetics
-This application is styled with a custom CSS overlay establishing:
-- **Google Font Integration**: Styled using `Outfit` typography.
-- **Glassmorphic Theme**: Card panels (`.card`, `.score-card`) with blurred backdrop filters, minimal borders, and neon-indigo glow highlights.
-- **Color-Coded Badges**: Dynamic chip tags differentiating tech skills (indigo), soft skills (green), and missing skills (red).
-- **Responsive Elements**: Center-focused score metrics and custom scrollbar animations.
-
----
-
-## 📂 Project Architecture
-
-```
-├── .streamlit/
-│   └── secrets.toml          # API credentials (gitignored)
-├── assets/
-│   └── styles.css            # Custom CSS overlay
-├── reports/                  # Generated audit files (gitignored)
-├── uploads/                  # Temporary upload files (gitignored)
-├── utils/
-│   ├── __init__.py
-│   ├── gemini_analyzer.py    # Gemini API prompt wrappers (JSON Response format)
-│   └── pdf_reader.py         # PDF PLumber text extractor
-├── .gitignore                # Git exclusions
-├── app.py                    # Main UI entry point
-├── README.md                 # Project documentation
-└── requirements.txt          # Python packages list
-```
-
----
-
-## 🚀 Getting Started
-
-### Prerequisites
-Make sure you have Python 3.10+ installed on your system.
-
-### 1. Clone the Repository
 ```bash
-git clone https://github.com/yourusername/ai-resume-analyzer.git
-cd ai-resume-analyzer
-```
-
-### 2. Set Up Virtual Environment
-```bash
+git clone https://github.com/Sohham01/AI_Resume_Analyzer.git
+cd AI_Resume_Analyzer
 python -m venv .venv
-# On Windows (Command Prompt)
-.venv\Scripts\activate.bat
-# On Windows (PowerShell)
-.venv\Scripts\Activate.ps1
-# On macOS/Linux
-source .venv/bin/activate
-```
-
-### 3. Install Dependencies
-```bash
+# Windows: .venv\Scripts\activate  |  macOS/Linux: source .venv/bin/activate
 pip install -r requirements.txt
-```
 
-### 4. Configuration
-Create a `.streamlit/secrets.toml` file in the root folder and add your Gemini API Key:
-```toml
-GEMINI_API_KEY = "your-api-key-here"
-```
-*Note: You can also override the API Key inside the sidebar once the application is running.*
-
-### 5. Launch the Application
-```bash
+# Configure your key via environment variable or .streamlit/secrets.toml
+export GEMINI_API_KEY="your-gemini-api-key"
 streamlit run app.py
 ```
-Open your browser and navigate to `http://localhost:8501`.
 
----
+## Tests & CI
 
-## 🔒 Security & Privacy
-- Resumes are processed in-memory and are not permanently stored on any database.
-- Make sure to keep `.streamlit/secrets.toml` excluded from public commits to avoid exposing your API credentials.
+Offline unit tests cover JSON response sanitization, API key resolution, error handling, and PDF text cleaning:
+
+```bash
+pytest tests -q
+```

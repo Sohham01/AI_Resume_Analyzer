@@ -98,8 +98,8 @@ with st.sidebar:
         placeholder="AIzaSy..."
     )
     
-    # API Status Check
-    active_key = custom_api_key if custom_api_key.strip() != "" else st.secrets.get("GEMINI_API_KEY", "")
+    # API Status Check (safe when .streamlit/secrets.toml is absent locally)
+    active_key = analyzer.resolve_api_key(custom_api_key)
     
     if active_key:
         st.success("✅ API Key Configured")

@@ -7,8 +7,22 @@ and returns structured JSON analysis reports.
 """
 
 import json
+import os
 import streamlit as st
 import google.generativeai as genai
+
+
+def resolve_api_key(api_key: str | None = None) -> str:
+    """Resolve Gemini API key from explicit input, environment, or Streamlit secrets."""
+    if api_key and api_key.strip():
+        return api_key.strip()
+    env_key = os.getenv("GEMINI_API_KEY", "").strip()
+    if env_key:
+        return env_key
+    try:
+        return str(st.secrets.get("GEMINI_API_KEY", "")).strip()
+    except Exception:
+        return ""
 
 
 # ---------------------------------------------------
@@ -18,11 +32,11 @@ import google.generativeai as genai
 def get_model(api_key: str = None):
     """
     Configure genai with the correct API key and return a GenerativeModel instance.
-    Falls back to st.secrets["GEMINI_API_KEY"] if custom_key is not provided.
+    Falls back to GEMINI_API_KEY env var or st.secrets["GEMINI_API_KEY"].
     """
-    key = api_key if api_key and api_key.strip() != "" else st.secrets.get("GEMINI_API_KEY")
+    key = resolve_api_key(api_key)
     if not key:
-        raise ValueError("Gemini API Key is missing. Please configure it in the sidebar or st.secrets.")
+        raise ValueError("Gemini API Key is missing. Please configure it in the sidebar, GEMINI_API_KEY env var, or st.secrets.")
     
     genai.configure(api_key=key)
     return genai.GenerativeModel("gemini-2.5-flash")
